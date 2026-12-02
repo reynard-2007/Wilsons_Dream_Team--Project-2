@@ -761,6 +761,9 @@ input[type="reset"] {
     background-color: #E5E7EB;
     color: #374151;
 }
+#back{
+    color: blue;
+}
 /*---------------------------------about---------------------------------- */
 
 /* Student ID badge */
