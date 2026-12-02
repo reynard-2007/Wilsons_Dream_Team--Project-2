@@ -4,8 +4,10 @@ A dynamic recruitment website for **DTShop**, an online retail platform expandin
 
 Built for the group project, industry allocation **G05: E-Commerce & Digital Retail Platform**.
 
-- **GitHub repository:** https://github.com/reynard-2007/Wilsons_Dream_Team--Project-2.git
+- **GitHub repository:** https://github.com/reynard-2007/Wilsons_Dream_Team--Project-2
 - **Jira project:** https://cos10026wilsondoan.atlassian.net/jira/software/projects/SCRUM/boards/1
+
+> **Runtime note:** This project uses PHP and MySQL. GitHub Pages does not execute PHP or connect to the project MySQL database, so its URL is only a static preview (if one is published), not the functional Part 2 application. Run the application using XAMPP or another PHP/MySQL-capable host.
 
 ## Tech Stack
 
@@ -15,7 +17,9 @@ Built for the group project, industry allocation **G05: E-Commerce & Digital Ret
 - No JavaScript, no frameworks
 - Local server: XAMPP (Apache + MySQL)
 
-## Project Structure
+## Required Project Structure
+
+Keep this directory structure in the GitHub repository and submitted ZIP file. The `inc/` and `styles/` folders must remain in place because the PHP includes and stylesheet paths refer to them.
 
 ```text
 Wilsons_Dream_Team--Project-2/
@@ -50,8 +54,8 @@ Shared header, navigation, footer and authentication components are organised in
 1. Copy the `Wilsons_Dream_Team--Project-2/` folder into the `htdocs` folder of XAMPP.
 2. Start Apache and MySQL.
 3. Open phpMyAdmin, create a database named `dtshop_db`, and import `dtshop_db.sql`.
-4. Check `settings.php` (host `localhost`, user `root`, no password, database `dtshop_db`).
-5. Open `http://localhost/project2/index.php`.
+4. Configure the database credentials in `settings.php` to match the MySQL account on your computer. For the marker environment, use the credentials specified by the assessment setup (commonly `root` with an empty password in a default XAMPP installation).
+5. Open the project using its actual folder name, for example `http://localhost/Wilsons_Dream_Team--Project-2/index.php`.
 
 ## Database
 
@@ -62,7 +66,7 @@ Shared header, navigation, footer and authentication components are organised in
 | `users` | Manager accounts. Stores usernames and hashed passwords. A default `admin` / `admin` account is provided for the marker. |
 | `about` | Group member details, including contributions completed in Part 1 and Part 2. |
 
-`settings.php` holds the database connection details and is used by every page that connects to the database. No database password is set.
+`settings.php` holds the database connection details and is used by every page that connects to the database. The username and password must match the MySQL configuration of the environment where the application is running. Do not commit personal or production database credentials to a public repository.
 
 ## Pages and Features
 
@@ -97,9 +101,9 @@ This project implements the key requirements of COS10026 Applied Web Project Par
 
 | Field | Rule |
 |-------|------|
-| Job reference number | Must match a job in the `jobs` table |
+| Job reference number | Expected to correspond to a job listed in the `jobs` table |
 | Full name | Letters and spaces only |
-| Nickname | Letters and digits, max 20 characters |
+| Nickname | Maximum 20 characters |
 | Date of birth | `dd/mm/yyyy`, must be a real date |
 | Gender | One of the listed options |
 | Email | Valid email format |
@@ -117,7 +121,7 @@ All application data is validated on the server before being inserted into the d
 - Manager passwords are stored as secure hashes using PHP's `password_hash()` function and verified using `password_verify()`.
 - Protected management pages require an authenticated PHP session.
 - Session management and account-locking mechanisms help protect manager accounts against unauthorised access and repeated failed login attempts.
-- User input is trimmed, sanitised and validated on the server before database operations.
+- User input is validated on the server; output is escaped with `htmlspecialchars()` where it is displayed.
 - Prepared statements are used for database queries to help prevent SQL injection.
 - HTML output is escaped using `htmlspecialchars()` to help prevent Cross-Site Scripting (XSS).
 - CSRF tokens protect management forms that modify or delete database records.
