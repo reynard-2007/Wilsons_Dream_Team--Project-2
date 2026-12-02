@@ -168,7 +168,7 @@ if ($errors != "") {
     echo "<main>";
     echo "<h1>Application Errors</h1>";
     echo "<ul>" . $errors . "</ul>";
-    echo '<a href="apply.php">Back to Application</a>';
+    echo '<a id="back" href="apply.php">Back to Application</a>';
     echo "</main>";
 
     require_once __DIR__ . "/inc/footer.inc";
@@ -284,7 +284,7 @@ if ($success) {
     echo "<p>" . $error_message . "</p>";
 }
 
-echo '<a href="apply.php">Back to Application</a>';
+echo '<a id="back" href="apply.php">Back to Application</a>';
 
 echo "</main>";
 
