@@ -17,6 +17,15 @@ function manage_escape($value): string
     return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+function manage_input_value($value): string
+{
+    return htmlspecialchars(
+        (string) ($value ?? ''),
+        ENT_QUOTES | ENT_SUBSTITUTE,
+        'UTF-8'
+    );
+}
+
 function manage_post_value(string $key): string
 {
     return trim((string) ($_POST[$key] ?? ''));
@@ -233,13 +242,13 @@ require_once __DIR__ . '/inc/header.inc';
             <p>Leave all boxes empty to list every EOI. Fill in one or more boxes to filter.</p>
             <form class="manage-form" method="get" action="manage.php">
                 <label for="job_ref">Job reference:</label>
-                <input type="text" id="job_ref" name="job_ref" maxlength="5" value="<?php echo manage_escape($f_ref); ?>">
+                <input type="text" id="job_ref" name="job_ref" maxlength="5" value="<?php echo manage_input_value($f_ref); ?>">
 
                 <label for="first_name">First name:</label>
-                <input type="text" id="first_name" name="first_name" value="<?php echo manage_escape($f_first); ?>">
+                <input type="text" id="first_name" name="first_name" value="<?php echo manage_input_value($f_first); ?>">
 
                 <label for="last_name">Last name:</label>
-                <input type="text" id="last_name" name="last_name" value="<?php echo manage_escape($f_last); ?>">
+                <input type="text" id="last_name" name="last_name" value="<?php echo manage_input_value($f_last); ?>">
 
                 <label for="sort">Sort by:</label>
                 <select id="sort" name="sort">
