@@ -123,7 +123,7 @@ require_once __DIR__ . "/inc/header.inc";
                     <p class="error" role="alert"><?php echo htmlspecialchars($error); ?></p>
                 <?php endif; ?>
 
-                <form method="post" action="login.php" autocomplete="on">
+                <form method="post" action="login.php" autocomplete="on" novalidate>
                     <input type="hidden" name="csrf_token"
                            value="<?php echo htmlspecialchars($_SESSION["csrf_token"]); ?>">
 
